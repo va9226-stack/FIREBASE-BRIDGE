@@ -1,0 +1,5 @@
+{
+  "name": "Firebase Desktop Bridge",
+  "description": "A high-performance bridge application that connects your Firebase Studio environment to your local desktop. It provides a sleek interface for browsing Storage buckets, Firestore collections, and generating custom synchronization scripts powered by Gemini AI.",
+  "requestFramePermissions": []
+}
