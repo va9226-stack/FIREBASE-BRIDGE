@@ -28,6 +28,12 @@ A React + TypeScript application built with Vite that provides a Bridge Portal i
 - `GEMINI_API_KEY` - API key for Google Gemini AI (optional, for AI features)
 
 ## Recent Changes
+- 2026-01-31: Fixed authentication flow and app loading
+  - Fixed React hooks ordering violation (useMemo before early return)
+  - Updated auth flow to properly authenticate users after entering API key
+  - Simplified AI service to work as local simulation (no external API required)
+  - Fixed Vite CVE-2025-30208 vulnerability by upgrading to v6.2.3
+  - Configured static deployment for publishing
 - 2026-01-31: Initial setup for Replit environment
   - Fixed React/React-DOM version compatibility
   - Updated Vite config to use port 5000 and allow all hosts
