@@ -16,7 +16,7 @@ const MOCK_PROJECTS: Project[] = [
 ];
 
 interface AuthViewProps {
-  onLogin: (bridgeName: string, manifest: any, isLab?: boolean) => void;
+  onLogin: (bridgeName: string, manifest: any, isLab?: boolean, apiKey?: string) => void;
 }
 
 const AuthView: React.FC<AuthViewProps> = ({ onLogin }) => {
@@ -72,7 +72,7 @@ const AuthView: React.FC<AuthViewProps> = ({ onLogin }) => {
     const manifest = await bridgeEngine.fetchRemoteManifest(name);
     
     setTimeout(() => {
-      onLogin(name, manifest, isLab);
+      onLogin(name, manifest, isLab, apiKey);
       setIsVerifying(false);
     }, 1200);
   };

@@ -206,30 +206,25 @@ const App: React.FC = () => {
     }
   };
 
-  const handleLogin = async (bridgeName: string, manifest: any, isLab?: boolean) => {
+  const handleLogin = async (bridgeName: string, manifest: any, isLab?: boolean, userApiKey?: string) => {
     addLog(`Attempting bridge initialization for: ${bridgeName}...`, 'INFO', 'NETWORK');
     const result = await bridgeEngine.initializeLiveProtocol(bridgeName);
     
+    const storedApiKey = userApiKey || 'WEAVER_SESSION';
+    
+    setAuth({ projectId: bridgeName, apiKey: storedApiKey, isAuthenticated: true });
+    setActiveProject(prev => ({ 
+      ...prev, 
+      id: bridgeName, 
+      name: bridgeName, 
+      isSimulation: isLab || !result.success,
+      status: result.success ? 'active' : 'syncing'
+    }));
+    
     if (result.success) {
-      setAuth({ projectId: bridgeName, apiKey: 'WEAVER_SESSION', isAuthenticated: true });
-      setActiveProject(prev => ({ 
-        ...prev, 
-        id: bridgeName, 
-        name: bridgeName, 
-        isSimulation: isLab || false,
-        status: 'active'
-      }));
       addLog(result.message, 'SUCCESS', 'SECURITY');
     } else {
-      addLog(result.message, 'WARN', 'SECURITY');
-      setAuth({ projectId: bridgeName, apiKey: 'GUEST_SESSION', isAuthenticated: false });
-      setActiveProject(prev => ({ 
-        ...prev, 
-        id: bridgeName, 
-        name: bridgeName, 
-        isSimulation: true,
-        status: 'offline'
-      }));
+      addLog(result.message + ' Running in simulation mode.', 'WARN', 'SECURITY');
     }
   };
 
@@ -316,10 +311,6 @@ const App: React.FC = () => {
     }
   };
 
-  if (!auth.isAuthenticated && activeProject.isSimulation && !auth.projectId) {
-    return <AuthView onLogin={handleLogin} />;
-  }
-
   const flatStorage = useMemo(() => {
     const list: FirebaseNode[] = [];
     const flatten = (nodes: FirebaseNode[]) => {
@@ -331,6 +322,10 @@ const App: React.FC = () => {
     flatten(storage);
     return list;
   }, [storage]);
+
+  if (!auth.isAuthenticated) {
+    return <AuthView onLogin={handleLogin} />;
+  }
 
   return (
     <div className={`relative w-full h-full transition-all duration-1000 ${activeProject.isSimulation ? 'simulation-mode bg-slate-950' : 'bg-black live-mode-solid'} ${activeProject.substrateMode ? 'substrate-active' : ''} ${activeProject.aetherMode ? 'aether-active' : ''}`}>
