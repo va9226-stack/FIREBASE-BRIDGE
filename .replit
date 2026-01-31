@@ -35,6 +35,5 @@ externalPort = 80
 
 [deployment]
 deploymentTarget = "static"
-build = ["bash", "-c", "cd 'firebase-desktop-bridge (3)' && npm install && npm run build"]
+build = ["sh", "-c", "cd 'firebase-desktop-bridge (3)' && npm install && npm run build"]
 publicDir = "firebase-desktop-bridge (3)/dist"
-run = ["sh", "-c", "npm run build"]
