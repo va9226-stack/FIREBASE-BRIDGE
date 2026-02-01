@@ -25,7 +25,13 @@ A React + TypeScript application built with Vite that provides a Bridge Portal i
 - Build with: `npm run build`
 
 ## Documentation
+- Final Blueprint: `docs/FINAL_BLUEPRINT.md`
 - Integration Specification: `docs/INTEGRATION_SPECIFICATION.md`
+- Claims/Innovations: `docs/CLAIMS.md`
+- Prior Art: `docs/PRIOR_ART.md`
+- Changelog: `docs/CHANGELOG.md`
+- Inventors: `docs/INVENTORS.md`
+- Timestamps: `docs/TIMESTAMPS.md`
 
 ## Environment Variables
 - `GEMINI_API_KEY` - API key for Google Gemini AI (optional, for AI features)
