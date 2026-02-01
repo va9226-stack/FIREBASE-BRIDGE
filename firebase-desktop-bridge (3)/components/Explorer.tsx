@@ -35,7 +35,7 @@ const Explorer: React.FC<ExplorerProps> = ({
   aetherMode
 }) => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [activeTab, setActiveTab] = useState<'all' | 'mirror' | 'substrate' | 'aether'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'mirror' | 'substrate' | 'aether' | 'analytics'>('all');
   const [expandedNamespaces, setExpandedNamespaces] = useState<Set<string>>(new Set(['CORE_INFRA', 'MEDIA_SYSTEM', 'VOID', 'AETHER']));
 
   const nodesByNamespace = useMemo(() => {
@@ -105,10 +105,11 @@ const Explorer: React.FC<ExplorerProps> = ({
           <button onClick={onClose} className="md:hidden text-slate-500"><i className="fa-solid fa-xmark"></i></button>
         </div>
         <div className="flex bg-slate-950 p-1 rounded-xl gap-1 overflow-x-auto scrollbar-hide">
-           <button onClick={() => setActiveTab('all')} className={`flex-1 min-w-[50px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'all' ? 'bg-slate-800 text-white' : 'text-slate-600'}`}>Cloud</button>
-           <button onClick={() => setActiveTab('mirror')} className={`flex-1 min-w-[50px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'mirror' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}>Mirror</button>
-           <button onClick={() => setActiveTab('substrate')} className={`flex-1 min-w-[50px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'substrate' ? 'bg-purple-900/50 text-purple-400' : 'text-slate-600'}`}>HADES</button>
-           <button onClick={() => setActiveTab('aether')} className={`flex-1 min-w-[50px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'aether' ? 'bg-cyan-900/50 text-cyan-400' : 'text-slate-600'}`}>AETHER</button>
+           <button onClick={() => setActiveTab('all')} className={`flex-1 min-w-[40px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'all' ? 'bg-slate-800 text-white' : 'text-slate-600'}`}>Cloud</button>
+           <button onClick={() => setActiveTab('mirror')} className={`flex-1 min-w-[40px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'mirror' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}>Mirror</button>
+           <button onClick={() => setActiveTab('substrate')} className={`flex-1 min-w-[40px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'substrate' ? 'bg-purple-900/50 text-purple-400' : 'text-slate-600'}`}>HADES</button>
+           <button onClick={() => setActiveTab('aether')} className={`flex-1 min-w-[40px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'aether' ? 'bg-cyan-900/50 text-cyan-400' : 'text-slate-600'}`}>AETHER</button>
+           <button onClick={() => setActiveTab('analytics')} className={`flex-1 min-w-[40px] py-1.5 text-[8px] font-black uppercase rounded-lg transition-all ${activeTab === 'analytics' ? 'bg-amber-600 text-white' : 'text-slate-600'}`}>Stats</button>
         </div>
       </div>
 
@@ -161,7 +162,7 @@ const Explorer: React.FC<ExplorerProps> = ({
              ))}
              {ghostNodes.length === 0 && <div className="text-center py-20 opacity-20 text-[9px] font-black uppercase">The void is silent.</div>}
           </div>
-        ) : (
+        ) : activeTab === 'aether' ? (
           <div className="space-y-4 p-2 animate-in fade-in duration-500">
              <h4 className="text-[10px] font-black text-cyan-400 uppercase tracking-widest px-3">AETHER REGISTRY</h4>
              {celestialNodes.map(node => (
@@ -174,6 +175,55 @@ const Explorer: React.FC<ExplorerProps> = ({
                </div>
              ))}
              {celestialNodes.length === 0 && <div className="text-center py-20 opacity-20 text-[9px] font-black uppercase">Flow not established.</div>}
+          </div>
+        ) : (
+          <div className="space-y-4 p-2 animate-in fade-in duration-500">
+             <h4 className="text-[10px] font-black text-amber-500 uppercase tracking-widest px-3">BRIDGE ANALYTICS</h4>
+             
+             <div className="bg-amber-950/10 border border-amber-500/20 rounded-xl p-4">
+               <div className="text-[8px] font-black text-slate-500 uppercase tracking-widest mb-2">Total Nodes</div>
+               <div className="text-2xl font-black text-white">{Object.values(nodesByNamespace).flat().length}</div>
+             </div>
+
+             <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+               <div className="text-[8px] font-black text-slate-500 uppercase tracking-widest mb-2">Namespaces</div>
+               <div className="text-2xl font-black text-white">{Object.keys(nodesByNamespace).length}</div>
+             </div>
+
+             <div className="bg-purple-950/10 border border-purple-500/20 rounded-xl p-4">
+               <div className="text-[8px] font-black text-slate-500 uppercase tracking-widest mb-2">Ghost Nodes</div>
+               <div className="text-2xl font-black text-purple-400">{ghostNodes.length}</div>
+             </div>
+
+             <div className="bg-cyan-950/10 border border-cyan-500/20 rounded-xl p-4">
+               <div className="text-[8px] font-black text-slate-500 uppercase tracking-widest mb-2">Celestial Nodes</div>
+               <div className="text-2xl font-black text-cyan-400">{celestialNodes.length}</div>
+             </div>
+
+             <div className="bg-emerald-950/10 border border-emerald-500/20 rounded-xl p-4">
+               <div className="text-[8px] font-black text-slate-500 uppercase tracking-widest mb-2">Local Mirror</div>
+               <div className="text-2xl font-black text-emerald-400">{localMirror.length} <span className="text-xs text-slate-600">files</span></div>
+             </div>
+
+             <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-4">
+               <div className="text-[8px] font-black text-slate-500 uppercase tracking-widest mb-3">Node Distribution</div>
+               <div className="space-y-2">
+                 {Object.entries(nodesByNamespace).slice(0, 5).map(([ns, nodes]) => (
+                   <div key={ns} className="flex items-center justify-between">
+                     <span className="text-[9px] font-mono text-slate-400 uppercase">{ns}</span>
+                     <div className="flex items-center gap-2">
+                       <div className="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                         <div 
+                           className="h-full bg-amber-500 rounded-full" 
+                           style={{ width: `${Math.min(100, (nodes.length / Math.max(...Object.values(nodesByNamespace).map(n => n.length))) * 100)}%` }}
+                         ></div>
+                       </div>
+                       <span className="text-[9px] font-black text-white w-4 text-right">{nodes.length}</span>
+                     </div>
+                   </div>
+                 ))}
+               </div>
+             </div>
           </div>
         )}
       </div>

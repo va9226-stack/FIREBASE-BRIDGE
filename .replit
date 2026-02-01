@@ -38,3 +38,6 @@ externalPort = 80
 deploymentTarget = "static"
 build = ["sh", "-c", "cd 'firebase-desktop-bridge (3)' && npm install && npm run build"]
 publicDir = "firebase-desktop-bridge (3)/dist"
+
+[objectStorage]
+defaultBucketID = "replit-objstore-5a7eafca-c355-4853-8652-5490817ec9db"
