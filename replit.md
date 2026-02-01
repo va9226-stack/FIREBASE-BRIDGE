@@ -37,6 +37,11 @@ A React + TypeScript application built with Vite that provides a Bridge Portal i
 - `GEMINI_API_KEY` - API key for Google Gemini AI (optional, for AI features)
 
 ## Recent Changes
+- 2026-02-01: Integrated Replit Auth for authentication
+  - Replaced custom API key authentication with Replit Auth (OpenID Connect)
+  - Added useAuth hook for frontend authentication state
+  - Login page now shows "Login with Replit" button (supports Google, GitHub, email)
+  - Full-stack: Express backend serves built React frontend
 - 2026-01-31: Fixed authentication flow and app loading
   - Fixed React hooks ordering violation (useMemo before early return)
   - Updated auth flow to properly authenticate users after entering API key
