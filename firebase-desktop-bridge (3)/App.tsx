@@ -8,8 +8,8 @@ import LabView from './components/LabView';
 import AIHub from './components/AIHub';
 import AIAssistant from './components/AIAssistant';
 import SystemMap from './components/SystemMap';
-import AuthView from './components/AuthView';
 import Terminal from './components/Terminal';
+import { useAuth } from './hooks/useAuth';
 import PipelineHUD from './components/PipelineHUD';
 import ManualOverlay from './components/ManualOverlay';
 import SettingsOverlay from './components/SettingsOverlay';
@@ -89,17 +89,19 @@ const AetherOverlay: React.FC = () => (
 
 const App: React.FC = () => {
   const bridgeEngine = BridgeEngine.getInstance();
+  const { user, isLoading, isAuthenticated: replitAuth, login, logout } = useAuth();
+  
   const [auth, setAuth] = useState<AuthConfig>(() => {
     const saved = localStorage.getItem('bridge_auth');
     return saved ? JSON.parse(saved) : { projectId: '', apiKey: '', isAuthenticated: false };
   });
 
   const [activeProject, setActiveProject] = useState<ProjectInfo>({
-    id: auth.projectId || 'universe-via',
-    name: auth.projectId || 'Universe Via',
+    id: user?.id || auth.projectId || 'universe-via',
+    name: user?.firstName ? `${user.firstName}'s Bridge` : (auth.projectId || 'Universe Via'),
     region: 'us-central1',
-    status: auth.isAuthenticated ? 'active' : 'offline',
-    isSimulation: !auth.isAuthenticated, 
+    status: replitAuth ? 'active' : 'offline',
+    isSimulation: !replitAuth, 
     runtimeType: 'web',
     zeroTrustMode: true,
     substrateMode: false,
@@ -323,8 +325,54 @@ const App: React.FC = () => {
     return list;
   }, [storage]);
 
-  if (!auth.isAuthenticated) {
-    return <AuthView onLogin={handleLogin} />;
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#020617] flex items-center justify-center">
+        <div className="text-center space-y-6">
+          <div className="w-24 h-24 bg-gradient-to-br from-slate-800 to-slate-950 border border-white/10 rounded-[2.5rem] flex items-center justify-center mx-auto shadow-2xl">
+            <i className="fa-solid fa-satellite-dish text-3xl text-cyan-500 animate-pulse"></i>
+          </div>
+          <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.5em]">Initializing Neural Link...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!replitAuth) {
+    return (
+      <div className="min-h-screen bg-[#020617] flex items-center justify-center p-6 overflow-hidden relative">
+        <div className="absolute inset-0 pointer-events-none opacity-20">
+          <div className="absolute top-0 left-0 w-full h-full" style={{ 
+            backgroundImage: `radial-gradient(circle at 50% 50%, #06b6d4 0%, transparent 50%)`,
+            filter: 'blur(100px)'
+          }}></div>
+        </div>
+        <div className="w-full max-w-lg relative z-10 text-center space-y-12">
+          <div className="space-y-6">
+            <div className="relative inline-block group">
+              <div className="absolute inset-0 bg-cyan-500/20 blur-3xl rounded-full scale-150 animate-pulse"></div>
+              <div className="w-24 h-24 bg-gradient-to-br from-slate-800 to-slate-950 border border-white/10 rounded-[2.5rem] flex items-center justify-center mx-auto shadow-2xl relative z-10">
+                <i className="fa-solid fa-satellite-dish text-3xl text-cyan-500"></i>
+              </div>
+            </div>
+            <div>
+              <h1 className="text-5xl font-black text-white uppercase tracking-tighter">Bridge Portal</h1>
+              <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.5em] mt-4">
+                Neural Interface Ready
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={login}
+            className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-black py-6 rounded-2xl transition-all shadow-2xl active:scale-95 flex items-center justify-center gap-4 uppercase tracking-[0.3em] text-sm"
+          >
+            <i className="fa-solid fa-right-to-bracket"></i>
+            Login with Replit
+          </button>
+          <p className="text-slate-600 text-xs">Sign in with Google, GitHub, or email</p>
+        </div>
+      </div>
+    );
   }
 
   return (
